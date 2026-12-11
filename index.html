@@ -68,6 +68,16 @@ section h2{font-size:15px;font-weight:800;color:#fff;margin:0 0 10px 4px}
 .lk.soon{opacity:.55;pointer-events:none}.lk.soon .pr{background:var(--line);color:var(--mute)}
 .hero{background:#2b2306;border:1.5px solid #2b2306;color:#fff}.hero .tx small{color:#e9d98f}.hero .ic{background:rgba(198,164,28,.25);color:#C6A41C}
 </style>
+<style>
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 4px 8px;margin:0 -4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.cc{flex:0 0 72%;scroll-snap-align:center;background:var(--card);border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;border:1px solid var(--line);transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}.cc:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cc img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.cc div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.cc b{font-family:Manrope,sans-serif;font-size:15px;line-height:1.2}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:4px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .2s}.dots i.on{width:20px;border-radius:4px;background:#fff}
+</style>
 <main id="list"></main>
 
 <footer style="text-align:center;color:var(--mute);font-size:13px;margin-top:30px">@ptksenna</footer>
@@ -89,12 +99,12 @@ const S=[
 {t:'Cursos pagos',items:[
  {n:'Vídeos virais com IA',d:'Crie histórias animadas que viralizam usando o MENSE.AI',u:'https://indika-html.github.io/curso.html',i:'cap',p:'R$ 25'},
  {n:'E-book de IA',d:'Aprenda a usar a IA e libere seu link de indicação',u:'https://indika-html.github.io/?ref=CTBS2Y',i:'book',p:'R$ 20'}]},
-{t:'Cursos gratuitos',items:[
- {n:'Reserva de Emergência',d:'Quanto guardar e onde deixar',u:'https://claude.ai/artifact/NFMEg1U7uxK47AsoAwcoY8',i:'book',p:'Grátis'},
- {n:'Saindo da Poupança',d:'CDB, imposto e passo a passo',u:'https://claude.ai/artifact/FQJWQBTeEbDnVh6pWb6vF8',i:'book',p:'Grátis'},
- {n:'Juros Compostos',d:'A bola de neve, com simulador',u:'https://claude.ai/artifact/HTZC5N583ukX9k58U3Zu4h',i:'book',p:'Grátis'},
- {n:'Regra 50/30/20',d:'Organize o salário, com calculadora',u:'https://claude.ai/artifact/DuAufLLkgd44Jgcq6gTPrZ',i:'book',p:'Grátis'},
- {n:'3 Erros de Iniciante',d:'Invista sem cair em armadilha',u:'https://claude.ai/artifact/TD4pfJKgwtHynX4MhG4P6v',i:'book',p:'Grátis'}]},
+{t:'Cursos gratuitos',car:1,items:[
+ {n:'Reserva de Emergência',d:'Quanto guardar e onde deixar',u:'https://claude.ai/artifact/NFMEg1U7uxK47AsoAwcoY8',img:'curso1_reserva.jpg',i:'book',p:'Grátis'},
+ {n:'Saindo da Poupança',d:'CDB, imposto e passo a passo',u:'https://claude.ai/artifact/FQJWQBTeEbDnVh6pWb6vF8',img:'curso2_poupanca.jpg',i:'book',p:'Grátis'},
+ {n:'Juros Compostos',d:'A bola de neve, com simulador',u:'https://claude.ai/artifact/HTZC5N583ukX9k58U3Zu4h',img:'curso3_juros.jpg',i:'book',p:'Grátis'},
+ {n:'Regra 50/30/20',d:'Organize o salário, com calculadora',u:'https://claude.ai/artifact/DuAufLLkgd44Jgcq6gTPrZ',img:'curso4_50-30-20.jpg',i:'book',p:'Grátis'},
+ {n:'3 Erros de Iniciante',d:'Invista sem cair em armadilha',u:'https://claude.ai/artifact/TD4pfJKgwtHynX4MhG4P6v',img:'curso5_erros.jpg',i:'book',p:'Grátis'}]},
 {t:'Jogos',items:[
  {n:'Rua Ubaldina',d:'Patraca Games: todos os modos num lugar só',u:'https://ptksenna.github.io/UBALDINA-DASH/',i:'game',p:'Jogar'},
  {n:'Tricolores Sem Pai',d:'Luta estilo fliperama, sozinho ou online',u:'https://ptksenna.github.io/UBALDINA-DASH/luta/',i:'game',p:'Jogar'},
@@ -111,7 +121,9 @@ const first=e=>{if(e.target.closest&&e.target.closest('#snd'))return;tryPlay();[
 ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,first,{passive:true}));
 sb.onclick=()=>{if(mus.paused){off=false;mus.play().then(ui).catch(ui)}else{off=true;mus.pause();ui()}};
 mus.onplay=mus.onpause=ui;
-document.getElementById('list').innerHTML=S.map(s=>'<section><h2>'+esc(s.t)+'</h2>'+s.items.map(x=>{const soon=!x.u;return '<a class="lk'+(x.h?' hero':'')+(soon?' soon':'')+'" '+(soon?'aria-disabled="true"':'href="'+esc(x.u)+'" target="_blank" rel="noopener"')+'><span class="ic">'+I[x.i]+'</span><span class="tx"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+'</small></span><span class="pr">'+(soon?'Em breve':esc(x.p))+'</span></a>'}).join('')+'</section>').join('');
+document.getElementById('list').innerHTML=S.map(s=>s.car?'<section><h2>'+esc(s.t)+' · arraste pro lado</h2><div class="car" id="car">'+s.items.map(x=>'<a class="cc" href="'+esc(x.u)+'" target="_blank" rel="noopener"><img src="'+esc(x.img)+'" alt="Capa do minicurso '+esc(x.n)+'" loading="lazy"><div><b>'+esc(x.n)+'</b><span class="pr">Grátis</span></div></a>').join('')+'</div><div class="dots" id="dots">'+s.items.map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div></section>':'<section><h2>'+esc(s.t)+'</h2>'+s.items.map(x=>{const soon=!x.u;return '<a class="lk'+(x.h?' hero':'')+(soon?' soon':'')+'" '+(soon?'aria-disabled="true"':'href="'+esc(x.u)+'" target="_blank" rel="noopener"')+'><span class="ic">'+I[x.i]+'</span><span class="tx"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+'</small></span><span class="pr">'+(soon?'Em breve':esc(x.p))+'</span></a>'}).join('')+'</section>').join('');
+const car=document.getElementById('car'),dt=document.querySelectorAll('#dots i');
+if(car)car.addEventListener('scroll',()=>{const w=car.firstElementChild.offsetWidth+12,k=Math.round(car.scrollLeft/w);dt.forEach((d,i)=>d.classList.toggle('on',i===Math.min(k,dt.length-1)))},{passive:true});
 }</script>
 </body>
 </html>
